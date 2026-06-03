@@ -1,0 +1,12 @@
+name: wf-cd-develop
+on:
+  push:
+    branches:
+      - develop
+jobs:
+  deploy-develop-job:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: App Deployment
+        run: curl -X POST ${{secrets.RENDER_WEB_HOOK}}
+# render.com
